@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Omkar Marennavr | Web Developer & CS Student</title>
+  <!-- Google Fonts: Poppins (same as original vCard style) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & BASE (exactly matching vCard template style) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f2f2f2;
+      color: #1e1e1e;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* container layout similar to original: max-width 1200px */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* HEADER / NAVIGATION (glassmorphism style) */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6e45e2, #88d3ce);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c2c2c;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #6e45e2;
+    }
+
+    /* mobile menu button */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #2c2c2c;
+    }
+
+    /* sections spacing */
+    section {
+      padding: 100px 0 80px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(135deg, #6e45e2, #88d3ce);
+      border-radius: 4px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 100%);
+    }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text .greeting {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #6e45e2;
+      margin-bottom: 0.5rem;
+    }
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #1e1e1e;
+    }
+    .hero-text .title {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+    .hero-image {
+      flex: 0.7;
+      text-align: center;
+    }
+    .profile-placeholder {
+      width: 280px;
+      height: 280px;
+      background: linear-gradient(135deg, #e0c3fc, #b0d9ff);
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+    }
+    .profile-placeholder i {
+      font-size: 8rem;
+      color: white;
+      text-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+    }
+    .profile-placeholder:hover {
+      transform: scale(1.02);
+    }
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #6e45e2, #88d3ce);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(110, 69, 226, 0.3);
+    }
+
+    /* About section */
+    .about-content p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Resume / Skills & Education */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .resume-card h3, .skills-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .edu-item {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-bottom: 1rem;
+      transition: 0.3s;
+    }
+    .edu-item h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #6e45e2;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .skill-badge {
+      background: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.03);
+      border: 1px solid #eaeaea;
+      transition: 0.2s;
+    }
+    .skill-badge:hover {
+      border-color: #6e45e2;
+      transform: translateY(-2px);
+    }
+
+    /* PORTFOLIO (filterable) */
+    .portfolio-filter {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+      color: #555;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #6e45e2;
+      color: white;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .portfolio-item {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .portfolio-img {
+      height: 220px;
+      background: #d9d9ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #6e45e2;
+    }
+    .portfolio-info {
+      padding: 1.5rem;
+    }
+    .portfolio-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .portfolio-info p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    /* contact */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+    }
+    .contact-info p {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .contact-info i {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #6e45e2;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    }
+    .contact-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 18px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #6e45e2;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #6e45e2, #88d3ce);
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    footer {
+      background: #1e1e1e;
+      color: #ccc;
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-text h1 { font-size: 2.5rem; }
+      .resume-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 75px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 3rem;
+        gap: 2rem;
+        transition: 0.3s;
+        box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+        z-index: 999;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .container { padding: 0 20px; }
+      .section-title { font-size: 1.8rem; }
+      .profile-placeholder { width: 220px; height: 220px; }
+      .profile-placeholder i { font-size: 5rem; }
+    }
+
+    /* scroll reveal subtle animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><a href="#home">Omkar.dev</a></div>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text fade-up">
+        <div class="greeting">Hello, I'm</div>
+        <h1>Omkar Marennavr</h1>
+        <div class="title">Web Developer, Web Designer & Class 12th CS Student</div>
+        <a href="#contact" class="btn">Get in touch <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-image fade-up">
+        <div class="profile-placeholder">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title fade-up">About Me</h2>
+      <div class="about-content fade-up">
+        <p>Hi! I'm Omkar Marennavr, a passionate Web Developer and Designer currently pursuing Class 12th Computer Science. I love crafting responsive, user-friendly websites and exploring modern front-end technologies. As a student, I've gained hands-on experience in building interactive web experiences using HTML, CSS, JavaScript, and design principles.</p>
+        <p>My goal is to blend creativity with technical skills to build digital solutions that make an impact. I'm constantly learning and improving, and I'm excited about the endless possibilities in web development.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume / Skills & Education Section -->
+  <section id="resume">
+    <div class="container">
+      <h2 class="section-title fade-up">Resume & Skills</h2>
+      <div class="resume-grid">
+        <div class="resume-card fade-up">
+          <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+          <div class="edu-item">
+            <h4>Class 12th Computer Science</h4>
+            <p>Current Student | Specialization in Computer Science & Web Technologies</p>
+            <p><small>Relevant coursework: Data Structures, Web Development, JavaScript, Database Management</small></p>
+          </div>
+        </div>
+        <div class="skills-card fade-up">
+          <h3><i class="fas fa-code"></i> Technical Skills</h3>
+          <div class="skills-list">
+            <span class="skill-badge">HTML5</span>
+            <span class="skill-badge">CSS3</span>
+            <span class="skill-badge">JavaScript (ES6+)</span>
+            <span class="skill-badge">Responsive Design</span>
+            <span class="skill-badge">Web Design</span>
+            <span class="skill-badge">Flexbox/Grid</span>
+            <span class="skill-badge">Git Basics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section (Filterable) -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title fade-up">Portfolio</h2>
+      <div class="portfolio-filter fade-up">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Design</button>
+        <button class="filter-btn" data-filter="app">App Concepts</button>
+      </div>
+      <div class="portfolio-grid fade-up" id="portfolio-grid">
+        <!-- project items - 3+ placeholders -->
+        <div class="portfolio-item" data-category="web">
+          <div class="portfolio-img"><i class="fas fa-laptop-code"></i></div>
+          <div class="portfolio-info">
+            <h3>E-Commerce Store UI</h3>
+            <p>Fully responsive modern shop interface with cart simulation.</p>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="web">
+          <div class="portfolio-img"><i class="fas fa-chart-line"></i></div>
+          <div class="portfolio-info">
+            <h3>Analytics Dashboard</h3>
+            <p>Interactive dashboard with charts and data widgets (HTML/CSS/JS).</p>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="app">
+          <div class="portfolio-img"><i class="fas fa-mobile-alt"></i></div>
+          <div class="portfolio-info">
+            <h3>Task Manager PWA</h3>
+            <p>Progressive web app concept for managing daily tasks.</p>
+          </div>
+        </div>
+        <div class="portfolio-item" data-category="web">
+          <div class="portfolio-img"><i class="fas fa-camera-retro"></i></div>
+          <div class="portfolio-info">
+            <h3>Photography Portfolio</h3>
+            <p>Elegant gallery layout with lightbox effect.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title fade-up">Contact Me</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info fade-up">
+          <p><i class="fas fa-envelope"></i> <strong>Email:</strong> omkarmarennavaromu@gmail.com</p>
+          <p><i class="fas fa-phone-alt"></i> <strong>Mobile:</strong> +91 9538626167</p>
+          <p><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> India</p>
+          <p><i class="fab fa-linkedin"></i> <strong>LinkedIn:</strong> /in/omkar-marennavr</p>
+        </div>
+        <div class="contact-form fade-up">
+          <form id="contactForm">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <textarea id="message" placeholder="Your Message..." required></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            <div id="formFeedback" style="margin-top: 1rem; font-size: 0.9rem;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Omkar Marennavr | Web Developer & Designer. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- Mobile Menu Toggle ----------
+  const mobileBtn = document.getElementById('mobile-menu');
+  const navLinks = document.getElementById('nav-links');
+  mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  // close menu on link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Active link highlight on scroll / smooth scroll
+  const sections = document.querySelectorAll('section');
+  const navItems = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      const sectionBottom = sectionTop + section.offsetHeight;
+      if (pageYOffset >= sectionTop && pageYOffset < sectionBottom) {
+        current = section.getAttribute('id');
+      }
+    });
+    navItems.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Filterable Portfolio (interactive)
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portfolioItems = document.querySelectorAll('.portfolio-item');
+  function filterPortfolio(category) {
+    portfolioItems.forEach(item => {
+      if (category === 'all' || item.getAttribute('data-category') === category) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filterValue = btn.getAttribute('data-filter');
+      filterPortfolio(filterValue);
+    });
+  });
+  // initial: show all
+  filterPortfolio('all');
+
+  // ---------- Contact Form Handler (simulate success) ----------
+  const contactForm = document.getElementById('contactForm');
+  const feedbackDiv = document.getElementById('formFeedback');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) {
+      feedbackDiv.innerHTML = '<span style="color:#e26d5c;">Please fill all fields.</span>';
+      return;
+    }
+    if (!email.includes('@')) {
+      feedbackDiv.innerHTML = '<span style="color:#e26d5c;">Enter a valid email.</span>';
+      return;
+    }
+    // success simulation
+    feedbackDiv.innerHTML = '<span style="color:#6e45e2;">✅ Message sent! I\'ll get back soon.</span>';
+    contactForm.reset();
+    setTimeout(() => {
+      feedbackDiv.innerHTML = '';
+    }, 4000);
+  });
+
+  // smooth scrolling for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      if (!targetId) return;
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Scroll reveal fade-up (Intersection Observer)
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeElements.forEach(el => observer.observe(el));
+  // manually trigger visibility for elements already visible
+  window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
